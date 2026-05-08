@@ -1,0 +1,22 @@
+# Active campaign config — each user copies from campaign-config.template.yaml
+# and fills with their own sheet ID, segment, persona, etc. Never commit.
+campaign-config.yaml
+
+# Local API key storage (skill doesn't read these by default — Rube/Composio
+# handles auth — but if anyone extends with direct REST calls, keep keys out)
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local run artifacts (if anyone adds logging/caching later)
+*.log
+.cache/
+out/

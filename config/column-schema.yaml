@@ -1,0 +1,112 @@
+# =============================================================================
+# Contact Discovery Agent — Sheet Column Schema
+# =============================================================================
+# Locks the exact column order of the audit sheet. Do NOT reorder — downstream
+# QA tooling and Pune-team templates depend on this layout.
+# =============================================================================
+
+# Final output column order (used by sheet-writer). Each column maps to a key
+# the persona-finder/enricher must populate (or leave blank for the QA team).
+columns:
+  - name: "Date"                          # campaign date — auto-filled m/d/yy
+    source: auto                          # set by orchestrator at run start
+  - name: "Audit Date"                    # blank — Pune QA fills
+    source: blank
+  - name: "Lead Type"                     # campaign default (e.g. "CD")
+    source: campaign_config
+  - name: "RA Name"                       # blank — Pune QA fills
+    source: blank
+  - name: "Location"                      # campaign default (e.g. "Pune")
+    source: campaign_config
+  - name: "Client Name"
+    source: campaign_config
+  - name: "Campaign Name"
+    source: campaign_config
+  - name: "Segment/TAL"
+    source: campaign_config
+  - name: "Salutation"                    # Mr / Ms / Mrs — inferred from gender or left blank
+    source: persona_finder
+  - name: "FirstName"
+    source: persona_finder
+  - name: "Last Name"
+    source: persona_finder
+  - name: "Email"
+    source: persona_finder
+  - name: "Job Title"
+    source: persona_finder
+  - name: "Job Title Level"               # campaign persona default (e.g. "Manager")
+    source: campaign_config
+  - name: "Job Title Department"          # campaign persona default (e.g. "Information Technology")
+    source: campaign_config
+  - name: "Company Name"
+    source: company_sourcer
+  - name: "Industry Type"                 # human-readable (e.g. "automotive")
+    source: company_sourcer
+  - name: "Standard Industry"             # standardized — usually = Industry Type
+    source: company_sourcer
+  - name: "Address 1"
+    source: company_sourcer
+  - name: "City"
+    source: company_sourcer
+  - name: "State"
+    source: company_sourcer
+  - name: "Zip Code"
+    source: company_sourcer
+  - name: "Country"
+    source: campaign_config
+  - name: "Address Type"                  # blank in source data
+    source: blank
+  - name: "Phone Number"                  # company switchboard
+    source: company_sourcer
+  - name: "DirectNumber"                  # contact direct dial — digits only, country code prefixed
+    source: persona_finder
+  - name: "Exact Employee Size"           # integer
+    source: company_sourcer
+  - name: "Employee Size Category"        # blank in source data — Pune QA bucket
+    source: blank
+  - name: "Revenue Size"                  # e.g. "$114.4 Billion"
+    source: company_sourcer
+  - name: "Revenue Size Category"         # blank in source data — Pune QA bucket
+    source: blank
+  - name: "Job Title Link"                # LinkedIn /in/ URL of the contact
+    source: persona_finder
+  - name: "Industry Type Link"            # LinkedIn /company/ URL
+    source: company_sourcer
+  - name: "Employee Size Link"            # LinkedIn /company/ URL (same as above usually)
+    source: company_sourcer
+  - name: "Revenue Size Link"             # Google citation URL backing revenue claim
+    source: company_sourcer
+  - name: "Website"                       # company domain — e.g. bydeurope.com
+    source: company_sourcer
+  - name: "Direct Number Link"            # Google citation URL OR "Apollo" if from API
+    source: persona_finder
+  - name: "RA Comments"                   # blank
+    source: blank
+  - name: "CQ1"                           # blank — QA control question 1
+    source: blank
+  - name: "CQ2"
+    source: blank
+  - name: "CQ3"
+    source: blank
+  - name: "CQ4"
+    source: blank
+  - name: "QA Status"
+    source: blank
+  - name: "Primary Reason"
+    source: blank
+  - name: "Secondary reason"              # NB: lowercase 'r' — matches source sheet exactly
+    source: blank
+  - name: "QA Comments"
+    source: blank
+  - name: "Special Comments"
+    source: blank
+  - name: "Auditor"
+    source: blank
+  - name: "Domain"                        # email domain (e.g. bydeurope.com)
+    source: persona_finder
+  - name: "De Bounce"                     # email verification result — populated by verifier (v2)
+    source: email_verifier
+  - name: "Million Verifier"              # secondary verifier (v2)
+    source: email_verifier
+  - name: "Status"                        # final overall status — "Valid" / "Invalid" / "Risky"
+    source: email_verifier

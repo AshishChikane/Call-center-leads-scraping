@@ -1,0 +1,98 @@
+# =============================================================================
+# Contact Discovery Agent — Persona Presets
+# =============================================================================
+# Reusable persona definitions for the persona-finder agent. Reference one of
+# these by key in your campaign-config.yaml under `persona: <key>`, or define
+# an inline persona for one-off runs.
+#
+# Each persona is mapped to Hunter.io domain-search filters where possible
+# (department, seniority) plus title_keywords for post-filter on titles
+# Hunter doesn't classify cleanly.
+# =============================================================================
+
+personas:
+
+  # Mid-level IT decision-makers/influencers — matches the Hades/Fortinet TAL.
+  it_manager:
+    label: "IT Manager"
+    job_title_level: "Manager"            # written into "Job Title Level" col
+    job_title_department: "Information Technology"
+    hunter_filters:
+      department: ["it"]                  # Hunter dept slugs: see HUNTER_DOMAIN_SEARCH schema
+      seniority: ["senior", "manager"]
+    title_keywords_include:
+      - "IT Manager"
+      - "Manager IT"
+      - "IT Project Manager"
+      - "Project Manager IT"
+      - "IT Operations Manager"
+      - "IT Infrastructure Manager"
+      - "IT Security Manager"
+      - "IT Application Manager"
+      - "IT Service Manager"
+      - "IT Delivery Manager"
+      - "IT Domain Manager"
+      - "Group IT Manager"
+      - "IT Country Manager"
+      - "IT Site Head"
+    title_keywords_exclude:
+      - "Intern"
+      - "Assistant"
+      - "Coordinator"
+      - "Junior"  # keep "Junior PM" out unless explicitly opted in
+
+  # Security-leadership track — for InfoSec / SD-WAN / Fortinet plays
+  security_director:
+    label: "Security Director / CISO"
+    job_title_level: "Director"
+    job_title_department: "Information Technology"
+    hunter_filters:
+      department: ["it"]
+      seniority: ["executive", "senior"]
+    title_keywords_include:
+      - "CISO"
+      - "Chief Information Security Officer"
+      - "Director Information Security"
+      - "Director IT Security"
+      - "Head of Security"
+      - "Head of InfoSec"
+      - "VP Security"
+    title_keywords_exclude:
+      - "Physical Security"
+      - "Guard"
+
+  # Network-track — primary buyer for SD-WAN
+  network_manager:
+    label: "Network / Infrastructure Manager"
+    job_title_level: "Manager"
+    job_title_department: "Information Technology"
+    hunter_filters:
+      department: ["it"]
+      seniority: ["senior", "manager"]
+    title_keywords_include:
+      - "Network Manager"
+      - "Network Operations Manager"
+      - "Infrastructure Manager"
+      - "IT Network Manager"
+      - "Head of Network"
+      - "Head of Infrastructure"
+    title_keywords_exclude:
+      - "Sales"
+      - "Marketing"
+
+  # Generic IT Director — for Tier-1 large-enterprise plays
+  it_director:
+    label: "IT Director"
+    job_title_level: "Director"
+    job_title_department: "Information Technology"
+    hunter_filters:
+      department: ["it"]
+      seniority: ["executive"]
+    title_keywords_include:
+      - "IT Director"
+      - "Director IT"
+      - "Director of Information Technology"
+      - "Head of IT"
+      - "VP IT"
+      - "VP Information Technology"
+    title_keywords_exclude: []
